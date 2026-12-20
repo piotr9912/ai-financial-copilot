@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pl">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Margin · Raport zarządczy</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <div class="wrap line">
+      <b
+        ><svg width="32" height="32" viewBox="0 0 32 32">
+          <path fill="#b5acff" d="M1 30V17l8-6v19zm11 0V10l8-6v26z" />
+          <path fill="#88edca" d="M23 30V7l8-6v29z" /></svg
+        >Margin</b
+      ><span>Financial Copilot</span><small>● &nbsp; Analiza lokalna</small>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="line title">
+      <h1>Budżet i wykonanie</h1>
+      <div class="tools">
+        <a href="/example.xlsx" download>Pobierz przykład</a
+        ><button id="pick">Wczytaj Excel</button
+        ><input id="file" type="file" accept=".xlsx" hidden /><button
+          class="primary"
+          id="export"
+        >
+          Pobierz raport ↓
+        </button>
+      </div>
+    </div>
+    <div class="line filters">
+      <strong id="source"></strong><button id="reset">Wróć do demo</button
+      ><select id="dept" aria-label="Dział"></select
+      ><select id="month" aria-label="Miesiąc"></select>
+    </div>
+    <div role="status" id="status"></div>
+    <div id="report" hidden>
+      <div id="scope"></div>
+      <div id="warning"></div>
+      <div id="cards"></div>
+      <div class="columns">
+        <section>
+          <h2>Wynik miesięczny</h2>
+          <div class="legend">
+            <span>● Plan</span> <b>● Wykonanie</b> · tys. zł
+          </div>
+          <div class="scroll"><div id="chart"></div></div>
+        </section>
+        <section class="copilot">
+          <h2>✧ &nbsp; Zapytaj o dane</h2>
+          <p>
+            Zakres ustaw w filtrach. AI rozpoznaje pytanie, Python liczy wynik.
+          </p>
+          <div class="line">
+            <select id="mode" aria-label="Tryb">
+              <option value="rules">Reguły</option>
+              <option value="ai">Ollama · Qwen</option></select
+            ><button class="chip">Jaka jest marża?</button
+            ><button class="chip">Najlepszy miesiąc?</button>
+          </div>
+          <form>
+            <input
+              id="q"
+              maxlength="350"
+              required
+              aria-label="Pytanie"
+              placeholder="Kto przekroczył budżet?"
+            /><button class="primary">Zapytaj</button>
+          </form>
+          <div id="answer" aria-live="polite"></div>
+        </section>
+      </div>
+      <section>
+        <h2>Podsumowanie zarządcze</h2>
+        <p id="note"></p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Dział</th>
+                <th>Plan wyniku</th>
+                <th>Wynik</th>
+                <th>Odchylenie</th>
+                <th>Wpływ przychodów</th>
+                <th>Wpływ kosztów</th>
+              </tr>
+            </thead>
+            <tbody id="ledger"></tbody>
+          </table>
+        </div>
+      </section>
+      <details>
+        <summary>Źródła i obliczenia · arkusz Dane</summary>
+        <p>
+          Wynik = przychody − koszty. Odchylenie = wynik − plan wyniku. Wpływ
+          kosztów = plan kosztów − koszty. Kwoty w PLN.
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Miesiąc</th>
+                <th>Dział</th>
+                <th>Plan przychodów</th>
+                <th>Przychody</th>
+                <th>Plan kosztów</th>
+                <th>Koszty</th>
+                <th>Wiersze</th>
+              </tr>
+            </thead>
+            <tbody id="audit"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+    <footer>
+      Margin · Analiza w PLN na podstawie dostarczonych wierszy. Plik XLSX do 2
+      MB. Korzystaj z danych testowych.
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</html>
